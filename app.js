@@ -11,6 +11,9 @@ const DATA_FILE = path.join(__dirname, "courses.json");
 // Middleware to parse JSON body requests
 app.use(express.json());
 
+// Serve static files from project root
+app.use(express.static(__dirname));
+
 // --------------------------------------------
 // Helper Functions
 // --------------------------------------------
@@ -79,12 +82,10 @@ app.post("/api/courses", async (req, res) => {
 
     // Validate required fields
     if (!name || !description || !target_date || !status) {
-      return res
-        .status(400)
-        .json({
-          error:
-            "All fields (name, description, target_date, status) are required.",
-        });
+      return res.status(400).json({
+        error:
+          "All fields (name, description, target_date, status) are required.",
+      });
     }
 
     // Validate target_date format
@@ -96,11 +97,9 @@ app.post("/api/courses", async (req, res) => {
 
     // Validate status value
     if (!isValidStatus(status)) {
-      return res
-        .status(400)
-        .json({
-          error: `Invalid status. Must be one of: ${validStatuses.join(", ")}`,
-        });
+      return res.status(400).json({
+        error: `Invalid status. Must be one of: ${validStatuses.join(", ")}`,
+      });
     }
 
     // Load existing courses
@@ -181,12 +180,10 @@ app.put("/api/courses/:id", async (req, res) => {
     const { name, description, target_date, status } = req.body;
 
     if (!name || !description || !target_date || !status) {
-      return res
-        .status(400)
-        .json({
-          error:
-            "All fields (name, description, target_date, status) are required.",
-        });
+      return res.status(400).json({
+        error:
+          "All fields (name, description, target_date, status) are required.",
+      });
     }
 
     if (!isValidDate(target_date)) {
@@ -196,11 +193,9 @@ app.put("/api/courses/:id", async (req, res) => {
     }
 
     if (!isValidStatus(status)) {
-      return res
-        .status(400)
-        .json({
-          error: `Invalid status. Must be one of: ${validStatuses.join(", ")}`,
-        });
+      return res.status(400).json({
+        error: `Invalid status. Must be one of: ${validStatuses.join(", ")}`,
+      });
     }
 
     const courses = await loadCourses();
